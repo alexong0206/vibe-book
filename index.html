@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0d1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="기술노트" />
+  <title>📚 기술노트 바이브코딩</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- marked.js: 마크다운 파싱 -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- highlight.js: 코드 하이라이팅 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+</head>
+<body class="dark">
+
+  <!-- 헤더 -->
+  <header id="app-header">
+    <div class="header-left">
+      <button id="btn-toc" class="icon-btn" title="목차">☰</button>
+      <span class="app-title">📚 기술노트</span>
+    </div>
+    <div class="header-right">
+      <button id="btn-search" class="icon-btn" title="검색">🔍</button>
+      <button id="btn-bookmark" class="icon-btn" title="북마크">🔖</button>
+      <button id="btn-theme" class="icon-btn" title="테마 전환">☀️</button>
+    </div>
+  </header>
+
+  <!-- 탭바 -->
+  <nav id="tab-bar"></nav>
+
+  <!-- 메인 콘텐츠 -->
+  <main id="content-area"></main>
+
+  <!-- ── 목차 드로어 ── -->
+  <div id="toc-overlay" class="overlay hidden" onclick="closeToc()"></div>
+  <aside id="toc-drawer" class="drawer hidden">
+    <div class="drawer-header">
+      <span>☰ 전체 목차</span>
+      <button onclick="closeToc()" class="icon-btn">✕</button>
+    </div>
+    <div id="toc-list"></div>
+  </aside>
+
+  <!-- ── 검색 패널 ── -->
+  <div id="search-overlay" class="overlay hidden" onclick="closeSearch()"></div>
+  <div id="search-panel" class="panel hidden">
+    <div class="panel-header">
+      <input id="search-input" type="text" placeholder="전체 노트 검색..." autocomplete="off" />
+      <button onclick="closeSearch()" class="icon-btn">✕</button>
+    </div>
+    <div id="search-results"></div>
+  </div>
+
+  <!-- ── 북마크 패널 ── -->
+  <div id="bm-overlay" class="overlay hidden" onclick="closeBm()"></div>
+  <div id="bm-panel" class="panel hidden">
+    <div class="panel-header">
+      <span>🔖 북마크</span>
+      <button onclick="closeBm()" class="icon-btn">✕</button>
+    </div>
+    <div id="bm-list"></div>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

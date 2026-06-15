@@ -1,0 +1,40 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # 마크다운 → content.js 자동 생성
+      - name: Generate content.js from markdown
+        run: |
+          python3 -c "
+          import json, sys, os
+
+          md_path = os.environ.get('MD_PATH', '기술노트 요약.md')
+          if not os.path.exists(md_path):
+              # vibe-book 안에 있는 경우
+              md_path = 'content/기술노트 요약.md'
+
+          with open(md_path, 'r') as f:
+              content = f.read()
+
+          js = 'const MARKDOWN_CONTENT = ' + json.dumps(content) + ';\n'
+          with open('content.js', 'w') as f:
+              f.write(js)
+          print('content.js 생성 완료:', len(content), 'chars')
+          "
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: vibe-book
+          directory: .
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
